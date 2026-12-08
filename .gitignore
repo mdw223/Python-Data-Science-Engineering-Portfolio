@@ -29,19 +29,51 @@ htmlcov/
 # Jupyter notebooks
 .ipynb_checkpoints/
 
-# VS Code / editor settings
+# Editor / IDE
 .vscode/
 .idea/
+.cursor/
 
 # OS files
 .DS_Store
 Thumbs.db
 
-# Local environment files
+# Local environment / secrets
 .env
 .env.*
+!.env.example
 
-# Optional: ignore local project scratch files if you don't want them tracked
-# tmp/
-# *.log
-hw9/data/*
+# Local course materials (kept on disk for studying; not published)
+exam1/
+exam2/
+exam-final/
+lect*/
+resources/
+
+# Regenerable / local runtime artifacts
+**/chroma_db/
+*.log
+tmp/
+
+# Large local datasets for digit classifier (download/generate separately)
+mini-projects/digit-classifier/data/
+
+# Local-only study/interview docs (kept on disk; not published)
+projects/data-engineering-refresher/local/
+
+# Scratch / junk
+o.txt
+out.txt
+k
+cardataNew.txt
+imageBW01.pgm
+
+# Submission / course artifact patterns (if reintroduced)
+*.zip
+**/*Instructions*.pdf
+**/*Rubric*.pdf
+**/HW*.pdf
+**/Proj*.pdf
+**/Project*Instructions*.pdf
+**/*Resume*.pdf
+**/*-draft.ipynb

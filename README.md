@@ -1,110 +1,85 @@
-# Python Data Science, EDA, and ML Portfolio
+# Python Data Science & Engineering Portfolio
 
-This repository is a collection of Python-based data analysis, exploratory data analysis (EDA), and machine learning exercises built as coursework and practice projects. It demonstrates a practical, hands-on approach to working with tabular data, cleaning and validating inputs, visualizing relationships, and applying statistical and machine learning methods to real-world-style datasets.
+Hands-on Python work spanning data wrangling, exploratory analysis, visualization, classical ML, OOP design, image processing, web scraping, and a LangGraph-based assistant.
 
-The work in this repo is designed to show foundational skills that are valuable in data engineering, analytics, and data science roles: data wrangling, pipeline thinking, exploratory analysis, modeling basics, reproducible notebook workflows, and clear communication of results.
+## What’s inside
 
-## Why this repository matters
+### `projects/` — larger builds
 
-This project shows progression from basic Python scripting to more advanced data work, including:
+| Project | Focus |
+|---------|--------|
+| [`mortgage-calculator`](projects/mortgage-calculator) | Amortization tables, LTV/PMI logic, structured CLI output |
+| [`housing-eda`](projects/housing-eda) | EDA on housing / tuition / CPI datasets (pandas + viz) |
+| [`pnm-image-processing`](projects/pnm-image-processing) | PGM/PPM blend, grayscale, and sepia transforms |
+| [`meal-prep-assistant`](projects/meal-prep-assistant) | LangGraph agent with retrieval (Chroma) over meal-prep notes |
+| [`masjid-scraper`](projects/masjid-scraper) | Scrapy spider for prayer-time pages |
+| [`calendar-scraper`](projects/calendar-scraper) | Scrapy spider for monthly prayer calendar API data |
+| [`data-engineering-refresher`](projects/data-engineering-refresher) | Profiling, cleansing, SQL, viz, pipelines + datalake process writeup |
 
-- reading and processing structured data from CSV/text files
-- cleaning and validating data quality issues
-- performing descriptive and exploratory analysis
-- building visualizations to communicate findings
-- creating simple predictive models and evaluating results
-- comparing expected vs. actual outputs in coursework assignments
-- working in a notebook-first workflow common in data teams
+### `mini-projects/` — focused skill demos
 
-For a recruiter or hiring manager, this repo signals that the author can work with real data in a structured, methodical manner and can translate raw files into analytical insight using Python.
+| Mini-project | Focus |
+|--------------|--------|
+| [`io-compare`](mini-projects/io-compare) | File I/O with expected-output validation |
+| [`yardage-calculator`](mini-projects/yardage-calculator) | Numeric CLI workflows + test fixtures |
+| [`conversion-table`](mini-projects/conversion-table) | Modular scripts + formatted tables |
+| [`text-analyzer`](mini-projects/text-analyzer) | Text stats from file input |
+| [`grade-report`](mini-projects/grade-report) | Parsing records, sorting, summary stats |
+| [`electric-potential-viz`](mini-projects/electric-potential-viz) | NumPy meshgrids + matplotlib field viz |
+| [`chickweight-eda`](mini-projects/chickweight-eda) | Tabular EDA + summary plots |
+| [`car-price-regression`](mini-projects/car-price-regression) | Clean/merge brand CSVs; regression on price |
+| [`digit-classifier`](mini-projects/digit-classifier) | Image → vector features; logistic regression / kNN / SVM |
+| [`car-lot-oop`](mini-projects/car-lot-oop) | Classes, menus, and inventory file persistence |
 
-## Repository structure
+## Stack
 
-The repo is organized by topic and assignment, with folders such as:
+Python · Jupyter · pandas · NumPy · matplotlib / seaborn · scikit-learn · statsmodels · Scrapy · LangGraph / LangChain · Chroma
 
-- hw1 through hw8: weekly homework assignments covering Python programming, data analysis, and modeling concepts
-- proj1: a larger project with input/output files and validation-style checks
-- lect02 through lect16: lecture exercises and notebooks on core data science topics
-- exam1: review material and course-related work
-- resources: supporting materials and project assets
+See `requirements.txt` for the core analysis dependencies. The meal-prep assistant also needs LangGraph-related packages and a local `.env` (never committed) for API keys.
 
-This layout reflects a progressive learning path from fundamentals to applied analysis and modeling.
+## Setup
 
-## Technical stack
+```bash
+python -m venv .venv
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
 
-The project uses a common Python data stack, including:
+Open any `analysis.ipynb` in Jupyter or VS Code, or run a project’s `main.py` from that project directory.
 
-- Python
-- Jupyter Notebook / IPython
-- pandas for tabular data manipulation
-- NumPy for numerical operations
-- matplotlib and seaborn for visualization
-- scikit-learn for machine learning workflows
-- statsmodels for statistical modeling and regression
-- Git for version control
+Additional notes:
 
-The dependency list in requirements.txt is intentionally lightweight and focused on core analysis tools.
+- [`How-to-create-python-env.md`](How-to-create-python-env.md)
+- [`installing-requirements-packages.md`](installing-requirements-packages.md)
 
-## Example work included
+### Meal-prep assistant
 
-The repository contains work such as:
+```bash
+cd projects/meal-prep-assistant
+cp .env.example .env   # if present; otherwise create .env with GOOGLE_API_KEY=...
+# install langgraph / langchain / chromadb extras as needed
+```
 
-- data cleaning and file-based workflow exercises
-- exploratory analysis of datasets
-- summary statistics and condition checks
-- regression and trend analysis
-- model interpretation with coefficients and predictions
-- charting and presentation of analytical results
-- comparison scripts for validating output consistency
+The Chroma index is created locally under `chroma_db/` when the notebook runs (gitignored).
 
-One example is the car pricing regression work in hw8, which uses vehicle data to explore relationships between age, mileage, and price. This style of work is representative of data-driven analysis used in business insights, forecasting, and analytics problems.
+### Scrapers
+
+```bash
+# from the scraper folder
+scrapy runspider masjidscraper.py -o prayer-times.json
+scrapy runspider calendarscraper.py -a year=2026 -a month=12 -o december-calendar.json
+```
 
 ## Skills demonstrated
 
-This repository highlights skills relevant to a data engineering or analytics role:
+- Python scripting, modular design, and OOP
+- Data ingestion, cleaning, and validation
+- EDA, visualization, and regression / classification
+- File formats (CSV/TSV/text/PNM) and reproducible notebooks
+- Web scraping with Scrapy
+- Agent-style workflows with retrieval-augmented generation
+- Data engineering fundamentals: profiling, cleansing, joins, SQL, Docker basics
 
-- Python scripting and automation
-- Data ingestion from CSV/text sources
-- Data cleaning and validation
-- Exploratory data analysis
-- Statistical thinking and regression models
-- Data visualization and stakeholder-friendly reporting
-- Reproducible workflow design with notebooks and scripts
-- Debugging and iterative problem solving
+## Note
 
-## How to run this project
-
-1. Create a virtual environment:
-
-   python -m venv .venv
-
-2. Activate it:
-
-   - Linux/macOS: source .venv/bin/activate
-   - Windows: .venv\Scripts\activate
-
-3. Install dependencies:
-
-   pip install -r requirements.txt
-
-4. Open the notebooks in Jupyter or VS Code and run the analysis cells.
-
-## Notes for recruiters and hiring managers
-
-This repo is best understood as a portfolio of applied Python and data work rather than a production data platform. It demonstrates the author’s ability to:
-
-- handle datasets programmatically
-- ask analytical questions and test assumptions
-- produce interpretable results from data
-- work in a reproducible, version-controlled environment
-- build a foundation for more advanced data engineering and analytics work
-
-It is a strong example of someone developing practical data skills through coursework, structured assignments, and applied notebook-based analysis.
-
-## Suggested summary for a resume or portfolio
-
-Python-based data analysis and machine learning portfolio covering EDA, regression, visualization, and data cleaning workflows. Built with pandas, NumPy, matplotlib, seaborn, scikit-learn, and Jupyter to analyze structured datasets, validate data quality, and communicate findings through notebook-driven workflows.
-
-## License and repository status
-
-This repo is primarily an educational and portfolio project. It is organized for learning, experimentation, and demonstration of core data-analysis skills rather than deployment to a production environment.
+This repository is a skills portfolio. Local study materials (lectures, exams, course PDFs) are kept on disk but excluded from version control via `.gitignore`.
